@@ -1,0 +1,96 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_ac2275700f02492ea3180a03",
+    "createdAt": "2026-12-27T23:24:53.826Z",
+    "imageId": "readings",
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+    "query": "\"مفتاح آب\"",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 24,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 128,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "مفتاح آب",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-bbc19c5966ac21acd7b705752110790d77554242a5b88a2cf92f66fd9f185890",
+      "hits": [
+        {
+          "objectId": "sha256-df5e4161cc5e5b829959e5155fd316300a50895be59d65f4ac9bed518bcc8629",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-d6eb4da7365ad990f1d42a76ccd4bd68d9697077c6a496d0f6fd7addb4dd0e16"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-bbc19c5966ac21acd7b705752110790d77554242a5b88a2cf92f66fd9f185890",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-df5e4161cc5e5b829959e5155fd316300a50895be59d65f4ac9bed518bcc8629",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-3f5ec250b37e6f121a4dbc2d621b5f2569b5d177daa556affd6d0401242c9e4d"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-df5e4161cc5e5b829959e5155fd316300a50895be59d65f4ac9bed518bcc8629",
+        "start": 0,
+        "end": 207
+      }
+    ]
+  }
+}

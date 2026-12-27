@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Harakat · An Arabic reading desk</title>
+<style>
+:root{--ink:#112e32;--deep:#004b48;--paper:#f6f9f8;--mist:#d7f3e9;--yellow:#ffdc7d;--line:#cfdbd7;--secondary:#466569;--arabic:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI","Noto Sans",sans-serif}
+main,header,footer{width:min(1110px,92%);margin-inline:auto}
+header,footer,.between{display:flex;gap:16px;align-items:center;justify-content:space-between}
+header{padding:24px 0 30px}
+.wordmark{font-size:1.35rem;font-weight:750;letter-spacing:-.06em;display:flex;gap:14px;align-items:center}
+.wordmark span{font:700 1.7rem/1.3 var(--arabic);color:var(--deep)}
+.subtitle,footer{color:var(--secondary);font-size:.9rem}
+.subtitle span+span::before{content:" / ";margin:0 8px}
+main{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:start;gap:5%}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(1.8rem,3.2vw,2.55rem)/1.2 Georgia,"Noto Serif",serif;letter-spacing:-.035em;text-wrap:balance}
+p{max-width:64ch}
+h2{font-size:1.03rem;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2285b1;outline-offset:4px}
+button{background:none;border:0;padding:0}
+[lang=ar]{font-family:var(--arabic);direction:rtl;unicode-bidi:isolate}
+section{min-width:0}
+.desk{padding:26px 28px 30px;border-radius:14px;background:var(--deep);color:white}
+.desk :focus-visible{outline-color:var(--yellow)}
+.desk label{font-size:.9rem;color:var(--mist)}
+.desk input{display:block;width:100%;border:0;background:transparent;caret-color:var(--yellow);border-bottom:1px solid #659c90;border-radius:0;outline-offset:3px}
+#word{text-align:center;font-size:clamp(4.25rem,7.3vw,6.4rem);line-height:1.7;color:var(--yellow);height:1.7em;margin:7px 0 18px}
+#near{font-size:1.55rem;margin-top:3px;padding:4px 0;line-height:1.8}
+#near::placeholder{color:#b4d3cb;opacity:1}
+#examples,.picks{display:flex;flex-wrap:wrap;gap:7px}
+#examples{margin:12px 0 24px}
+#examples button{display:inline-flex;align-items:center;justify-content:center;font-size:1.45rem;min-width:57px;padding:2px 12px;line-height:1.85;border:1px solid #7caea7;border-radius:6px}
+#examples button:is(:hover,[aria-pressed=true]){background:var(--mist);color:var(--deep);border-color:var(--mist)}
+#reset{font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.try{margin:24px 0 10px;font-weight:650}
+.picks button{background:#e1eeea;padding:8px 11px;color:var(--deep);border-radius:6px;font-size:.89rem;font-weight:600}
+.picks button:hover{background:#c1e7d9}
+#status{font-weight:700;color:var(--deep);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#status:before{content:"";width:10px;height:10px;background:var(--signal,#bf741e);border-radius:50%}
+#guide{margin:12px 0 20px;color:var(--secondary)}
+#results{margin-top:10px}
+article{display:grid;grid-template-columns:105px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+article h3{font-size:1rem;font-weight:650;overflow-wrap:anywhere}
+article h3 bdi{display:block;text-align:left;color:var(--deep);font-weight:600;font-size:2.2rem;line-height:1.6}
+article p[lang=ar]{font-size:1.5rem;line-height:1.65;text-align:right}
+mark{color:var(--ink);background:#ffebb7;border-radius:3px}
+.translation{font-size:.93rem;line-height:1.45;margin-top:5px;color:var(--secondary)}
+summary{color:var(--deep);font-size:.84rem;padding:6px 0;font-weight:650}
+code{font: .79rem/1.5 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+details p{font-size:.9rem}
+#proof{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+#proof summary{font-size:1rem}
+#proof pre{font-size:.78rem;line-height:1.5;background:#e7efed;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px}
+#proof p{margin:8px 0}
+#control{margin:16px 0 0;display:flex;align-items:flex-start;gap:9px;font-size:.9rem;cursor:pointer;color:var(--secondary)}
+#control[hidden]{display:none}
+#one{margin:3px 0 0;accent-color:var(--deep);width:18px;height:18px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 25px;font-size:.84rem}
+footer p:first-child{max-width:68ch}
+@media(max-width:780px){
+  main{display:block;width:min(92%,600px)}
+  header,footer{width:min(92%,600px);padding:16px 0}
+  .desk{padding:18px 22px 20px}
+  #word{font-size:4rem;margin:0 0 12px}
+  #examples{margin:8px 0 14px}
+  #examples button{min-width:50px;line-height:1.8;padding:2px 10px}
+  .try{margin-top:17px}
+  main section+section{margin-top:24px}
+  article{grid-template-columns:85px minmax(0,1fr);gap:10px}
+  article h3 bdi{font-size:1.8rem}
+  article p[lang=ar]{font-size:1.35rem}
+  .subtitle{font-size:.8rem;text-align:right}
+  footer{display:block}
+  #guide{margin-bottom:12px}
+}
+@media(max-width:400px){.wordmark{gap:7px;font-size:1.2rem}.subtitle span{display:block}.subtitle span+span::before{display:none}.desk{padding:15px 16px}.picks{gap:4px}.picks button{font-size:.84rem}article{grid-template-columns:1fr}article h3{display:flex;align-items:center;gap:15px}}
+</style>
+<header>
+<div class="wordmark"><span lang="ar">حَرَكَات</span>Harakat</div>
+<div class="subtitle"><span>Arabic reading desk</span> <span>18 examples</span></div>
+</header>
+<main>
+<section aria-label="Lookup">
+<div class="desk">
+  <div class="between"><label for="word">Arabic word</label><button id="reset">Reset</button></div>
+  <input id="word" value="علم" dir="rtl" lang="ar" maxlength="128" autocomplete="off" spellcheck="false" aria-label="Arabic word">
+  <label id="mark-label">Try a different reading</label>
+  <div id="examples" role="group" aria-labelledby="mark-label"></div>
+  <label for="near">One word from the sentence, if known</label>
+  <input id="near" dir="rtl" lang="ar" placeholder="السياق" aria-label="Arabic context word" maxlength="128" autocomplete="off" spellcheck="false">
+</div>
+<p class="try">Try another example</p>
+<div class="picks">
+  <button data-word="كتب">Who wrote?</button>
+  <button data-word="عِقْد">A decade or a necklace?</button>
+  <button data-word="عِقْد" data-near="اللؤلؤ">Add a pearl</button>
+  <button data-word="معلم">A teacher or a landmark?</button>
+  <button data-word="ساحل">Byte offsets</button>
+  <button data-word="غياب">No match</button>
+</div>
+</section>
+<section aria-labelledby="heading">
+<h1 id="heading">Which reading can you cite?</h1>
+<p id="guide"></p>
+<p id="status" role="status"></p>
+<label id="control"><input type="checkbox" id="one">Use only Knolo’s first hit and check coverage</label>
+<div id="results"></div>
+<details id="proof"><summary>Inspect the search receipt</summary>
+<p>The recorded receipt checks which candidates the search returned. Your browser compares the returned passages with the original source and applies the reading rules locally. For a fresh Knolo replay, run <code>npm run verify</code> in the repository.</p>
+<pre id="trace"></pre>
+</details>
+</section>
+</main>
+<footer><p>These original examples illustrate a small, closed collection. Other readings may exist outside it.</p><p>Offline demo · Knolo V5 · Apache 2.0</p></footer>
+<noscript>Enable JavaScript to compare the local examples.</noscript>
+<script type="module">
+// This deliberately narrow alphabet keeps the matching rules inspectable.
+// NFC preserves distinctions such as hamza and madda. Do not strip all marks.
+const base = /^[\u0621-\u063a\u0641-\u064a]$/u
+const mark = /^[\u064b-\u0652]$/u
+const length = text => new TextEncoder().encode(text).length
+
+export function analyse(input) {
+  if (typeof input !== 'string' || !input.length || input.length > 128) {
+    throw new Error('Expected one Arabic word, 1–128 UTF-16 units.')
+  }
+  const points = [...input.normalize('NFC')]
+  const cells = []
+  for (const [i, point] of points.entries()) {
+    if (base.test(point)) {
+      cells.push({ letter: point, marks: [] })
+    } else if (point === 'ـ' && cells.length && base.test(points[i + 1])) {
+      // An internal kashida can extend the preceding cluster on the page.
+      continue
+    } else if (mark.test(point) && cells.length) {
+      const marks = cells.at(-1).marks
+      if (marks.includes(point) || (point !== 'ّ' && marks.some(m => m !== 'ّ'))) {
+        throw new Error('Repeated or conflicting marks on one letter.')
+      }
+      marks.push(point)
+    } else {
+      throw new Error('Use a single Arabic word with optional vowel marks.')
+    }
+  }
+  return { key: cells.map(c => c.letter).join(''), cells }
+}
+
+export function phrase(key) {
+  if (analyse(key).key !== key) throw new Error('Expected a bare lookup key.')
+  // Quotes also keep a two-letter word such as أب in Knolo’s search plan.
+  return '"مفتاح ' + key + '"'
+}
+
+export function parseCard(text) {
+  const lines = text.split('\n')
+  if (lines.length !== 4) throw new Error('Expected a four-line card.')
+  const [header, lookup, example, translation] = lines
+  const title = /^# ([a-z-]+) \| (.+)$/u.exec(header)
+  const sample = /^([^|]+) \| ([^«»]*)«([^«»]+)»([^«»]*)$/u.exec(example)
+  if (!title || !sample || !translation.trim()) throw new Error('Malformed card.')
+  const [, id, gloss] = title
+  const [, label, before, word, after] = sample
+  const { key } = analyse(word)
+  if (lookup !== 'مفتاح ' + key) throw new Error('Wrong lookup label for ' + id)
+  return { id, gloss, key, label, before, word, after, translation }
+}
+
+export function readSource(text) {
+  const cards = text.trim().replaceAll('\r\n', '\n').split(/\n\n(?=# )/u).map(parseCard)
+  if (new Set(cards.map(c => c.id)).size !== cards.length) throw new Error('Duplicate card id.')
+  return cards
+}
+
+export function parseChunk(hit) {
+  if (hit.kind !== 'chunk' || hit.start !== 0 || hit.end !== length(hit.content)) {
+    throw new Error('Expected the complete UTF-8 chunk.')
+  }
+  const header = /^source: ([^\n]+)\nlocator: (lines \d+-\d+)\n\n/u.exec(hit.content)
+  if (!header) throw new Error('Missing source locator.')
+  const card = parseCard(hit.content.slice(header[0].length))
+  const start = length(hit.content.slice(0, hit.content.indexOf('«') + 1))
+  return { ...card, evidence: {
+    source: header[1], locator: header[2], objectId: hit.objectId,
+    stateRoot: hit.stateRoot, imageId: hit.imageId, start, end: start + length(card.word)
+  } }
+}
+
+export function fits(input, written) {
+  const q = analyse(input)
+  const w = analyse(written)
+  return q.key === w.key && q.cells.every((c, i) =>
+    c.marks.every(m => w.cells[i].marks.includes(m)))
+}
+
+export function contexts(card) {
+  return [card.before, card.after].flatMap(s =>
+    s.normalize('NFC').match(/[\u0621-\u063a\u0640-\u0652]+/gu) ?? [])
+}
+
+export function resolve(input, candidates, context = '') {
+  const { key } = analyse(input)
+  if (context !== '') analyse(context)
+  const pool = candidates.filter(c => c.key === key)
+  const selected = pool.filter(c => fits(input, c.word))
+  const matches = selected.filter(c => !context || contexts(c).includes(context.normalize('NFC')))
+    .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+  const distinct = new Set(matches.map(c => c.word.normalize('NFC').replaceAll('ـ', '')))
+  const status = !matches.length ? 'absent' : matches.length === 1 ? 'cite' : 'clarify'
+  const reason = !pool.length ? 'key' : !selected.length ? 'marks' : !matches.length ? 'context'
+    : matches.length === 1 ? 'unique-in-pack' : distinct.size === 1 ? 'same-spelling' : 'several-readings'
+  return { input, context, key, status, reason, retrieved: pool.length, matches }
+}
+
+// Completeness is relative to the checked source, never an assumption about rank.
+export function checkCoverage(key, cards, catalogue) {
+  const expected = catalogue.filter(c => c.key === key)
+  if (cards.length !== expected.length || new Set(cards.map(c => c.id)).size !== cards.length) {
+    throw new Error('Incomplete or duplicate results. Refusing to choose.')
+  }
+  for (const c of cards) {
+    const ref = expected.find(row => row.id === c.id)
+    if (!ref || Object.keys(ref).some(k => k !== 'evidence' && ref[k] !== c[k])) {
+      throw new Error('Retrieved content differs from the source.')
+    }
+  }
+}
+
+const report = {"ilm":{"key":"علم","limit":128,"cards":[{"id":"flag","gloss":"flag","key":"علم","label":"شعار المدرسة","before":"هذا ","word":"عَلَم","after":" المدرسة فوق البوابة.","translation":"The school's flag is above the gate.","evidence":{"source":"source/readings.md","locator":"lines 1-5","objectId":"sha256-3316beaf2a9dac66860999cdce271eedd32400adc64dd9bcde37db2b309c2148","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":114,"end":124}},{"id":"knowledge","gloss":"knowledge","key":"علم","label":"رف المكتبة","before":"في هذا الكتاب ","word":"عِلْم","after":" نافع.","translation":"This book contains useful knowledge.","evidence":{"source":"source/readings.md","locator":"lines 6-10","objectId":"sha256-71cade49bfcb62e15f4d0956dfb7878608c5ff5d8e8aaabe78d5a75ab317c275","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":139,"end":149}},{"id":"learned","gloss":"found out","key":"علم","label":"نشرة المساء","before":"","word":"عَلِمَ","after":" المراسل بالنتيجة قبل النشرة.","translation":"The reporter learned the result before the broadcast.","evidence":{"source":"source/readings.md","locator":"lines 11-15","objectId":"sha256-ebd8c3941d0d54ce3262526f53a21bc66da396a80bb79e96d9c09cc5644865ba","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":115,"end":127}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_35cd43e6e7fe4d959610c6c3","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-def665ef6c33d79be39f34ff151ac2532d3f31e7890217648794be1eec7281ef","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"ktb":{"key":"كتب","limit":128,"cards":[{"id":"wrote","gloss":"he wrote","key":"كتب","label":"دفتر المحطة","before":"","word":"كَتَبَ","after":" المسافر رسالة قصيرة.","translation":"The traveler wrote a short letter.","evidence":{"source":"source/readings.md","locator":"lines 16-20","objectId":"sha256-2419c92f404e9562879767b3b5e55b28a29141946de52894c66f8c538bb14d10","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":112,"end":124}},{"id":"books","gloss":"books","key":"كتب","label":"خزانة الفصل","before":"على الرف ","word":"كُتُب","after":" للأطفال.","translation":"There are children's books on the shelf.","evidence":{"source":"source/readings.md","locator":"lines 26-30","objectId":"sha256-b41b7fc25554d64bcfadce79fffe1b89aabc011be0b808966407389029d35dd9","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":125,"end":135}},{"id":"written","gloss":"was written","key":"كتب","label":"بطاقة العرض","before":"","word":"كُتِبَ","after":" العنوان بالحبر الأزرق.","translation":"The title was written in blue ink.","evidence":{"source":"source/readings.md","locator":"lines 21-25","objectId":"sha256-fc401fed400177225618ef0792feff17bdad5522dec9da6803b71f07b28bb3d2","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":117,"end":129}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_1cd1e76290c449e48f52dfaa","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-3613cd3a786804be4924f610a79e5cb4f6763c501cd9f35963783264fab8dfb4","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"aqd":{"key":"عقد","limit":128,"cards":[{"id":"decade","gloss":"decade","key":"عقد","label":"سجل المدينة","before":"مرّ ","word":"عِقْد","after":" من الزمن على افتتاح الجسر.","translation":"A decade has passed since the bridge opened.","evidence":{"source":"source/readings.md","locator":"lines 36-40","objectId":"sha256-56613b39e6257c1fa0d07b11cc6084163a176125b01b68e339f486ffe37c1104","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":118,"end":128}},{"id":"contract","gloss":"contract","key":"عقد","label":"إعلان السكن","before":"هذا ","word":"عَقْد","after":" الإيجار الأصلي.","translation":"This is the original lease contract.","evidence":{"source":"source/readings.md","locator":"lines 31-35","objectId":"sha256-6d27aded10b692a4d0ef94686a26fe84b57817733f8b4dd58b8c1949badcea5a","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":122,"end":132}},{"id":"knots","gloss":"knots","key":"عقد","label":"دليل الإبحار","before":"في الحبل ثلاث ","word":"عُقَد","after":" متباعدة.","translation":"The rope has three widely spaced knots.","evidence":{"source":"source/readings.md","locator":"lines 46-50","objectId":"sha256-9dc441bace241c0f4937e921b3689337fbda81c4dbd14138bf6398a26c869189","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":136,"end":146}},{"id":"necklace","gloss":"necklace","key":"عقد","label":"صورة المعرض","before":"هذا ","word":"عِقْد","after":" من اللؤلؤ الطبيعي.","translation":"This is a necklace of natural pearls.","evidence":{"source":"source/readings.md","locator":"lines 41-45","objectId":"sha256-d33ca16f74c1702e026067f06649a15784d28348fd9f6e4044a6adbe62de2a8e","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":122,"end":132}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_603c18b2315b4ecfa39d3b47","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d6a5ac2d5c9050406c8a614da4dbe62acaf25330faf9a74002dc69f7b74b20c1","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"mualim":{"key":"معلم","limit":128,"cards":[{"id":"marked","gloss":"marked","key":"معلم","label":"خريطة الحي","before":"الطريق ","word":"مُعَلَّم","after":" بخط أحمر.","translation":"The road is marked with a red line.","evidence":{"source":"source/readings.md","locator":"lines 56-60","objectId":"sha256-19866ac97fd553ab8704e11a1fa0a5bf3b70beea400e5f5ce7d1539d4ed08969","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":124,"end":140}},{"id":"teacher","gloss":"teacher","key":"معلم","label":"جدول المكتبة","before":"حضر ","word":"مُعَلِّم","after":" الصف لقراءة القصة.","translation":"The class teacher came to read the story.","evidence":{"source":"source/readings.md","locator":"lines 51-55","objectId":"sha256-eee8c6218d153639f957bdf73bace52a4ebe955cdcdeaccc2057825ecd1bb373","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":124,"end":140}},{"id":"landmark","gloss":"landmark","key":"معلم","label":"دليل الزائر","before":"البرج ","word":"مَعْلَم","after":" بارز في المدينة.","translation":"The tower is a prominent city landmark.","evidence":{"source":"source/readings.md","locator":"lines 61-65","objectId":"sha256-fc2917690ea458fbf15e448567a0498ea89c4377828ea72113d14503905fa274","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":128,"end":142}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_222606d965df453782625cad","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-6c93a0821791512629d9b72a0b4b3a95502e197abaf34bde51a5ef20465a8164","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"asked":{"key":"سأل","limit":128,"cards":[{"id":"asked","gloss":"he asked","key":"سأل","label":"نقطة الوصول","before":"","word":"سَأَلَ","after":" الزائر عن موعد القطار.","translation":"The visitor asked about the train time.","evidence":{"source":"source/readings.md","locator":"lines 66-70","objectId":"sha256-598da1f5ab63a24ec776836140698553d87fdf1927e3edb476380caa4d901652","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":112,"end":124}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_30850b667a8f412b98ab78bf","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-cf61683b5ab866704ee5385c8e3d93d5733d76dd5894a7c9fdf805562261ae7d","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"flowed":{"key":"سال","limit":128,"cards":[{"id":"flowed","gloss":"flowed","key":"سال","label":"مذكرة الطقس","before":"","word":"سَالَ","after":" الماء في الوادي بعد المطر.","translation":"Water flowed through the valley after the rain.","evidence":{"source":"source/readings.md","locator":"lines 71-75","objectId":"sha256-72a50c1dac05bf573348982f4ade6cb9fe6541e0778a8eaa5c4ecd8105659528","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":111,"end":121}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_da8b487e3acb45d8b7dda5db","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-7cf64d8602f255632c48a22124f8193eff2773e87b0110dfc7d5c86d91c89cec","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"returned":{"key":"آب","limit":128,"cards":[{"id":"returned","gloss":"returned","key":"آب","label":"سجل الرحلات","before":"","word":"آبَ","after":" المسافر إلى بيته مساءً.","translation":"The traveler returned home in the evening.","evidence":{"source":"source/readings.md","locator":"lines 76-80","objectId":"sha256-df5e4161cc5e5b829959e5155fd316300a50895be59d65f4ac9bed518bcc8629","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":113,"end":119}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_ac2275700f02492ea3180a03","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-1b0244a36c085da7bd13881199535cd676ea1c7dfd9e05ee84dbf730e18fd22d","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"father":{"key":"أب","limit":128,"cards":[{"id":"father","gloss":"father","key":"أب","label":"بطاقة الأسرة","before":"هو ","word":"أَب","after":" لطفلين.","translation":"He is a father of two.","evidence":{"source":"source/readings.md","locator":"lines 81-85","objectId":"sha256-1da6d18fbd3edd5b623be0e6b5b0ba9f84b5014a25b54164e109cdbd1a45f035","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":116,"end":122}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_64f366afe9c541e0977eaaf8","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-0defc2a7ad8af6165c924401db80be554e50c144a121d5972ef0dd01b58ed8ba","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"coast":{"key":"ساحل","limit":128,"cards":[{"id":"coast","gloss":"coast","key":"ساحل","label":"🌊 نشرة الميناء","before":"هذا ","word":"سَـاحِل","after":" رملي طويل.","translation":"This is a long sandy coast.","evidence":{"source":"source/readings.md","locator":"lines 86-90","objectId":"sha256-84d70257bb8de6646a4fe5d17a7be007327db993689e7419051dfba0bcc95819","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":125,"end":139}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_3d10a46589fb4cc5b091a753","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-464e37080420b36b46c4a58919a34da43f80e64a2721483533d799b9a5229e7f","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"missing":{"key":"غياب","limit":128,"cards":[],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_160da4e0a32b41a486ffd515","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-e7f1c120aff5ddae6ffc4c594d7dd40e184142a9c9a6f197a7fbaed2496b244f","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}},"first-only":{"key":"علم","limit":1,"cards":[{"id":"flag","gloss":"flag","key":"علم","label":"شعار المدرسة","before":"هذا ","word":"عَلَم","after":" المدرسة فوق البوابة.","translation":"The school's flag is above the gate.","evidence":{"source":"source/readings.md","locator":"lines 1-5","objectId":"sha256-3316beaf2a9dac66860999cdce271eedd32400adc64dd9bcde37db2b309c2148","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","imageId":"readings","start":114,"end":124}}],"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_d4613797a4a74371be87620d","byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2","principal":"box:reader","redactedCaller":true,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-f7766cbf15952f0e05f512d1f105fc5bc69fb0238daaa568a68e5d35b3c89cc0","pack":{"byteSha256":"3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757","stateRoot":"sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"}}}}
+const get = id => document.getElementById(id)
+const word = get('word'), near = get('near'), one = get('one')
+const complete = Object.values(report).filter(x => x.limit > 1)
+const catalogue = readSource("# flag | flag\nمفتاح علم\nشعار المدرسة | هذا «عَلَم» المدرسة فوق البوابة.\nThe school's flag is above the gate.\n\n# knowledge | knowledge\nمفتاح علم\nرف المكتبة | في هذا الكتاب «عِلْم» نافع.\nThis book contains useful knowledge.\n\n# learned | found out\nمفتاح علم\nنشرة المساء | «عَلِمَ» المراسل بالنتيجة قبل النشرة.\nThe reporter learned the result before the broadcast.\n\n# wrote | he wrote\nمفتاح كتب\nدفتر المحطة | «كَتَبَ» المسافر رسالة قصيرة.\nThe traveler wrote a short letter.\n\n# written | was written\nمفتاح كتب\nبطاقة العرض | «كُتِبَ» العنوان بالحبر الأزرق.\nThe title was written in blue ink.\n\n# books | books\nمفتاح كتب\nخزانة الفصل | على الرف «كُتُب» للأطفال.\nThere are children's books on the shelf.\n\n# contract | contract\nمفتاح عقد\nإعلان السكن | هذا «عَقْد» الإيجار الأصلي.\nThis is the original lease contract.\n\n# decade | decade\nمفتاح عقد\nسجل المدينة | مرّ «عِقْد» من الزمن على افتتاح الجسر.\nA decade has passed since the bridge opened.\n\n# necklace | necklace\nمفتاح عقد\nصورة المعرض | هذا «عِقْد» من اللؤلؤ الطبيعي.\nThis is a necklace of natural pearls.\n\n# knots | knots\nمفتاح عقد\nدليل الإبحار | في الحبل ثلاث «عُقَد» متباعدة.\nThe rope has three widely spaced knots.\n\n# teacher | teacher\nمفتاح معلم\nجدول المكتبة | حضر «مُعَلِّم» الصف لقراءة القصة.\nThe class teacher came to read the story.\n\n# marked | marked\nمفتاح معلم\nخريطة الحي | الطريق «مُعَلَّم» بخط أحمر.\nThe road is marked with a red line.\n\n# landmark | landmark\nمفتاح معلم\nدليل الزائر | البرج «مَعْلَم» بارز في المدينة.\nThe tower is a prominent city landmark.\n\n# asked | he asked\nمفتاح سأل\nنقطة الوصول | «سَأَلَ» الزائر عن موعد القطار.\nThe visitor asked about the train time.\n\n# flowed | flowed\nمفتاح سال\nمذكرة الطقس | «سَالَ» الماء في الوادي بعد المطر.\nWater flowed through the valley after the rain.\n\n# returned | returned\nمفتاح آب\nسجل الرحلات | «آبَ» المسافر إلى بيته مساءً.\nThe traveler returned home in the evening.\n\n# father | father\nمفتاح أب\nبطاقة الأسرة | هو «أَب» لطفلين.\nHe is a father of two.\n\n# coast | coast\nمفتاح ساحل\n🌊 نشرة الميناء | هذا «سَـاحِل» رملي طويل.\nThis is a long sandy coast.\n")
+const create = (tag, text, className) => {
+  const el = document.createElement(tag)
+  if (text !== undefined) el.textContent = text
+  if (className) el.className = className
+  return el
+}
+function displayCard(c) {
+  const row = create('article')
+  const heading = create('h3')
+  const form = create('bdi', c.word)
+  form.lang = 'ar'
+  heading.append(form, c.gloss)
+  const body = create('div')
+  const line = create('p')
+  line.lang = 'ar'
+  line.dir = 'rtl'
+  line.append(c.before, create('mark', c.word), c.after)
+  const detail = create('details')
+  const e = c.evidence
+  detail.append(create('summary', 'UTF-8 bytes [' + e.start + ', ' + e.end + ')'),
+    create('p', e.source + ', ' + e.locator), create('code', e.objectId))
+  body.append(line, create('p', c.translation, 'translation'), detail)
+  row.append(heading, body)
+  return row
+}
+function preset(value, hint = '') {
+  word.value = value
+  near.value = hint
+  one.checked = false
+  render()
+}
+function render() {
+  const input = word.value.trim(), hint = near.value.trim()
+  const results = get('results'), buttons = get('examples'), status = get('status')
+  results.replaceChildren()
+  get('control').hidden = true
+  get('proof').hidden = true
+  get('trace').textContent = ''
+  status.style.removeProperty('--signal')
+  let key = ''
+  try { key = analyse(input).key } catch { /* Show a recovery example below. */ }
+  const all = complete.find(r => r.key === key)
+  const options = all?.cards.length ? [key, ...all.cards.map(c => c.word)] : ['علم','كتب','عقد','سأل','أب']
+  const choices = [...new Set(options)]
+  if (buttons.dataset.choices !== choices.join(' ')) {
+    buttons.replaceChildren()
+    for (const form of choices) {
+      const b = create('button', form)
+      b.lang = 'ar'
+      b.onclick = () => preset(form)
+      buttons.append(b)
+    }
+    buttons.dataset.choices = choices.join(' ')
+  }
+  for (const b of buttons.children) b.setAttribute('aria-pressed', b.textContent.normalize() === input.normalize())
+  if (!key) {
+    get('guide').textContent = 'Enter one Arabic word or choose an example on the desk.'
+    status.textContent = 'Waiting for a valid word'
+    return
+  }
+  get('control').hidden = key !== 'علم'
+  const sample = key === 'علم' && one.checked ? report['first-only'] : all
+  if (sample) {
+    get('proof').hidden = false
+    get('trace').textContent = JSON.stringify({
+      query: phrase(key), limit: sample.limit, hits: sample.cards.length,
+      verify: sample.verify, cite: sample.cite
+    }, null, 2)
+  }
+  const pool = sample?.cards ?? []
+  try { checkCoverage(key, pool, catalogue) } catch {
+    get('guide').textContent = 'The receipt checks out. The first hit says “flag”. Two other readings are missing. Restore the full search before choosing.'
+    status.textContent = 'Incomplete search · 1 of 3 sources'
+    status.style.setProperty('--signal', '#b83238')
+    return
+  }
+  let choice
+  try { choice = resolve(input, pool, hint) } catch {
+    get('guide').textContent = 'Use one complete Arabic context word from the example, without punctuation.'
+    status.textContent = 'Check the context word'
+    return
+  }
+  const guide = {
+    key: 'No source in this collection has those letters. Try one of the examples.',
+    marks: 'Those letters occur, but the supplied marks disagree with every example.',
+    context: 'No compatible sentence contains that exact word. Clear the context field to see the other readings.',
+    'unique-in-pack': 'Only one example fits. Expand its byte range to locate the exact word in the original Knolo chunk.',
+    'same-spelling': 'The two words have identical marks. Add الزمن for time or اللؤلؤ for pearls to choose a matching passage.',
+    'several-readings': 'More than one reading fits the letters and marks you supplied. Choose a marked form or add a word from the sentence.'
+  }
+  get('guide').textContent = guide[choice.reason]
+  status.textContent = choice.status === 'cite' ? 'One matching passage' :
+    choice.status === 'absent' ? 'No matching passage' : choice.matches.length + ' readings · ask for context'
+  if (choice.status === 'cite') status.style.setProperty('--signal', '#00735f')
+  results.replaceChildren(...choice.matches.map(displayCard))
+}
+get('reset').onclick = () => preset('علم')
+for (const b of document.querySelectorAll('[data-word]')) b.onclick = () => preset(b.dataset.word, b.dataset.near)
+word.oninput = () => { one.checked = false; render() }
+near.oninput = render
+one.onchange = render
+render()
+</script>
+</html>

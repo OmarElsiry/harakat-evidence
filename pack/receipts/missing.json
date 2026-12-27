@@ -1,0 +1,80 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_160da4e0a32b41a486ffd515",
+    "createdAt": "2026-12-27T23:24:55.471Z",
+    "imageId": "readings",
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+    "query": "\"مفتاح غياب\"",
+    "match": "none",
+    "hitCount": 0,
+    "durationMs": 25,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 128,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "مفتاح غياب",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-05ba9d1639419bd30a9a6f904478608b1f500f24eb39de3c5782e5afac173ea6",
+      "hits": [],
+      "resultRoot": "sha256-2664515b3c9ec9579ba95a1ed74e251d504c582af1ab8c2465c1d23081638175"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-05ba9d1639419bd30a9a6f904478608b1f500f24eb39de3c5782e5afac173ea6",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-22e37a16f57c96f04c5b8d583dcd958a22be7fa04994baa47adb7d7f7a2c94e1"
+    },
+    "returned": []
+  }
+}

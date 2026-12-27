@@ -1,0 +1,96 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_3d10a46589fb4cc5b091a753",
+    "createdAt": "2026-12-27T23:24:54.918Z",
+    "imageId": "readings",
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+    "query": "\"مفتاح ساحل\"",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 10,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 128,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "مفتاح ساحل",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-1b57e9085816c304fce6745f83917d09aa1936377a40065cba78eb7d7658fbc8",
+      "hits": [
+        {
+          "objectId": "sha256-84d70257bb8de6646a4fe5d17a7be007327db993689e7419051dfba0bcc95819",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-8f8e9de5ba1ee37a46275d9dd5e44d02f7a7e559c013a29427238c24a7e8d3fa"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-1b57e9085816c304fce6745f83917d09aa1936377a40065cba78eb7d7658fbc8",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-84d70257bb8de6646a4fe5d17a7be007327db993689e7419051dfba0bcc95819",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-4e658c7512c2f7eb8cf3722f1a57cb86fb41c6b264245db517e13d794468b9da"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-84d70257bb8de6646a4fe5d17a7be007327db993689e7419051dfba0bcc95819",
+        "start": 0,
+        "end": 188
+      }
+    ]
+  }
+}

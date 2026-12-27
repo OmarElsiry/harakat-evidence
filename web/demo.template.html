@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Harakat · An Arabic reading desk</title>
+<style>
+:root{--ink:#112e32;--deep:#004b48;--paper:#f6f9f8;--mist:#d7f3e9;--yellow:#ffdc7d;--line:#cfdbd7;--secondary:#466569;--arabic:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI","Noto Sans",sans-serif}
+main,header,footer{width:min(1110px,92%);margin-inline:auto}
+header,footer,.between{display:flex;gap:16px;align-items:center;justify-content:space-between}
+header{padding:24px 0 30px}
+.wordmark{font-size:1.35rem;font-weight:750;letter-spacing:-.06em;display:flex;gap:14px;align-items:center}
+.wordmark span{font:700 1.7rem/1.3 var(--arabic);color:var(--deep)}
+.subtitle,footer{color:var(--secondary);font-size:.9rem}
+.subtitle span+span::before{content:" / ";margin:0 8px}
+main{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:start;gap:5%}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(1.8rem,3.2vw,2.55rem)/1.2 Georgia,"Noto Serif",serif;letter-spacing:-.035em;text-wrap:balance}
+p{max-width:64ch}
+h2{font-size:1.03rem;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2285b1;outline-offset:4px}
+button{background:none;border:0;padding:0}
+[lang=ar]{font-family:var(--arabic);direction:rtl;unicode-bidi:isolate}
+section{min-width:0}
+.desk{padding:26px 28px 30px;border-radius:14px;background:var(--deep);color:white}
+.desk :focus-visible{outline-color:var(--yellow)}
+.desk label{font-size:.9rem;color:var(--mist)}
+.desk input{display:block;width:100%;border:0;background:transparent;caret-color:var(--yellow);border-bottom:1px solid #659c90;border-radius:0;outline-offset:3px}
+#word{text-align:center;font-size:clamp(4.25rem,7.3vw,6.4rem);line-height:1.7;color:var(--yellow);height:1.7em;margin:7px 0 18px}
+#near{font-size:1.55rem;margin-top:3px;padding:4px 0;line-height:1.8}
+#near::placeholder{color:#b4d3cb;opacity:1}
+#examples,.picks{display:flex;flex-wrap:wrap;gap:7px}
+#examples{margin:12px 0 24px}
+#examples button{display:inline-flex;align-items:center;justify-content:center;font-size:1.45rem;min-width:57px;padding:2px 12px;line-height:1.85;border:1px solid #7caea7;border-radius:6px}
+#examples button:is(:hover,[aria-pressed=true]){background:var(--mist);color:var(--deep);border-color:var(--mist)}
+#reset{font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.try{margin:24px 0 10px;font-weight:650}
+.picks button{background:#e1eeea;padding:8px 11px;color:var(--deep);border-radius:6px;font-size:.89rem;font-weight:600}
+.picks button:hover{background:#c1e7d9}
+#status{font-weight:700;color:var(--deep);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#status:before{content:"";width:10px;height:10px;background:var(--signal,#bf741e);border-radius:50%}
+#guide{margin:12px 0 20px;color:var(--secondary)}
+#results{margin-top:10px}
+article{display:grid;grid-template-columns:105px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+article h3{font-size:1rem;font-weight:650;overflow-wrap:anywhere}
+article h3 bdi{display:block;text-align:left;color:var(--deep);font-weight:600;font-size:2.2rem;line-height:1.6}
+article p[lang=ar]{font-size:1.5rem;line-height:1.65;text-align:right}
+mark{color:var(--ink);background:#ffebb7;border-radius:3px}
+.translation{font-size:.93rem;line-height:1.45;margin-top:5px;color:var(--secondary)}
+summary{color:var(--deep);font-size:.84rem;padding:6px 0;font-weight:650}
+code{font: .79rem/1.5 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+details p{font-size:.9rem}
+#proof{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+#proof summary{font-size:1rem}
+#proof pre{font-size:.78rem;line-height:1.5;background:#e7efed;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px}
+#proof p{margin:8px 0}
+#control{margin:16px 0 0;display:flex;align-items:flex-start;gap:9px;font-size:.9rem;cursor:pointer;color:var(--secondary)}
+#control[hidden]{display:none}
+#one{margin:3px 0 0;accent-color:var(--deep);width:18px;height:18px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 25px;font-size:.84rem}
+footer p:first-child{max-width:68ch}
+@media(max-width:780px){
+  main{display:block;width:min(92%,600px)}
+  header,footer{width:min(92%,600px);padding:16px 0}
+  .desk{padding:18px 22px 20px}
+  #word{font-size:4rem;margin:0 0 12px}
+  #examples{margin:8px 0 14px}
+  #examples button{min-width:50px;line-height:1.8;padding:2px 10px}
+  .try{margin-top:17px}
+  main section+section{margin-top:24px}
+  article{grid-template-columns:85px minmax(0,1fr);gap:10px}
+  article h3 bdi{font-size:1.8rem}
+  article p[lang=ar]{font-size:1.35rem}
+  .subtitle{font-size:.8rem;text-align:right}
+  footer{display:block}
+  #guide{margin-bottom:12px}
+}
+@media(max-width:400px){.wordmark{gap:7px;font-size:1.2rem}.subtitle span{display:block}.subtitle span+span::before{display:none}.desk{padding:15px 16px}.picks{gap:4px}.picks button{font-size:.84rem}article{grid-template-columns:1fr}article h3{display:flex;align-items:center;gap:15px}}
+</style>
+<header>
+<div class="wordmark"><span lang="ar">حَرَكَات</span>Harakat</div>
+<div class="subtitle"><span>Arabic reading desk</span> <span>18 examples</span></div>
+</header>
+<main>
+<section aria-label="Lookup">
+<div class="desk">
+  <div class="between"><label for="word">Arabic word</label><button id="reset">Reset</button></div>
+  <input id="word" value="علم" dir="rtl" lang="ar" maxlength="128" autocomplete="off" spellcheck="false" aria-label="Arabic word">
+  <label id="mark-label">Try a different reading</label>
+  <div id="examples" role="group" aria-labelledby="mark-label"></div>
+  <label for="near">One word from the sentence, if known</label>
+  <input id="near" dir="rtl" lang="ar" placeholder="السياق" aria-label="Arabic context word" maxlength="128" autocomplete="off" spellcheck="false">
+</div>
+<p class="try">Try another example</p>
+<div class="picks">
+  <button data-word="كتب">Who wrote?</button>
+  <button data-word="عِقْد">A decade or a necklace?</button>
+  <button data-word="عِقْد" data-near="اللؤلؤ">Add a pearl</button>
+  <button data-word="معلم">A teacher or a landmark?</button>
+  <button data-word="ساحل">Byte offsets</button>
+  <button data-word="غياب">No match</button>
+</div>
+</section>
+<section aria-labelledby="heading">
+<h1 id="heading">Which reading can you cite?</h1>
+<p id="guide"></p>
+<p id="status" role="status"></p>
+<label id="control"><input type="checkbox" id="one">Use only Knolo’s first hit and check coverage</label>
+<div id="results"></div>
+<details id="proof"><summary>Inspect the search receipt</summary>
+<p>The recorded receipt checks which candidates the search returned. Your browser compares the returned passages with the original source and applies the reading rules locally. For a fresh Knolo replay, run <code>npm run verify</code> in the repository.</p>
+<pre id="trace"></pre>
+</details>
+</section>
+</main>
+<footer><p>These original examples illustrate a small, closed collection. Other readings may exist outside it.</p><p>Offline demo · Knolo V5 · Apache 2.0</p></footer>
+<noscript>Enable JavaScript to compare the local examples.</noscript>
+<script type="module">
+/* READING_ENGINE */
+const report = /* REPLAY_DATA */
+const get = id => document.getElementById(id)
+const word = get('word'), near = get('near'), one = get('one')
+const complete = Object.values(report).filter(x => x.limit > 1)
+const catalogue = readSource(/* SOURCE_TEXT */)
+const create = (tag, text, className) => {
+  const el = document.createElement(tag)
+  if (text !== undefined) el.textContent = text
+  if (className) el.className = className
+  return el
+}
+function displayCard(c) {
+  const row = create('article')
+  const heading = create('h3')
+  const form = create('bdi', c.word)
+  form.lang = 'ar'
+  heading.append(form, c.gloss)
+  const body = create('div')
+  const line = create('p')
+  line.lang = 'ar'
+  line.dir = 'rtl'
+  line.append(c.before, create('mark', c.word), c.after)
+  const detail = create('details')
+  const e = c.evidence
+  detail.append(create('summary', 'UTF-8 bytes [' + e.start + ', ' + e.end + ')'),
+    create('p', e.source + ', ' + e.locator), create('code', e.objectId))
+  body.append(line, create('p', c.translation, 'translation'), detail)
+  row.append(heading, body)
+  return row
+}
+function preset(value, hint = '') {
+  word.value = value
+  near.value = hint
+  one.checked = false
+  render()
+}
+function render() {
+  const input = word.value.trim(), hint = near.value.trim()
+  const results = get('results'), buttons = get('examples'), status = get('status')
+  results.replaceChildren()
+  get('control').hidden = true
+  get('proof').hidden = true
+  get('trace').textContent = ''
+  status.style.removeProperty('--signal')
+  let key = ''
+  try { key = analyse(input).key } catch { /* Show a recovery example below. */ }
+  const all = complete.find(r => r.key === key)
+  const options = all?.cards.length ? [key, ...all.cards.map(c => c.word)] : ['علم','كتب','عقد','سأل','أب']
+  const choices = [...new Set(options)]
+  if (buttons.dataset.choices !== choices.join(' ')) {
+    buttons.replaceChildren()
+    for (const form of choices) {
+      const b = create('button', form)
+      b.lang = 'ar'
+      b.onclick = () => preset(form)
+      buttons.append(b)
+    }
+    buttons.dataset.choices = choices.join(' ')
+  }
+  for (const b of buttons.children) b.setAttribute('aria-pressed', b.textContent.normalize() === input.normalize())
+  if (!key) {
+    get('guide').textContent = 'Enter one Arabic word or choose an example on the desk.'
+    status.textContent = 'Waiting for a valid word'
+    return
+  }
+  get('control').hidden = key !== 'علم'
+  const sample = key === 'علم' && one.checked ? report['first-only'] : all
+  if (sample) {
+    get('proof').hidden = false
+    get('trace').textContent = JSON.stringify({
+      query: phrase(key), limit: sample.limit, hits: sample.cards.length,
+      verify: sample.verify, cite: sample.cite
+    }, null, 2)
+  }
+  const pool = sample?.cards ?? []
+  try { checkCoverage(key, pool, catalogue) } catch {
+    get('guide').textContent = 'The receipt checks out. The first hit says “flag”. Two other readings are missing. Restore the full search before choosing.'
+    status.textContent = 'Incomplete search · 1 of 3 sources'
+    status.style.setProperty('--signal', '#b83238')
+    return
+  }
+  let choice
+  try { choice = resolve(input, pool, hint) } catch {
+    get('guide').textContent = 'Use one complete Arabic context word from the example, without punctuation.'
+    status.textContent = 'Check the context word'
+    return
+  }
+  const guide = {
+    key: 'No source in this collection has those letters. Try one of the examples.',
+    marks: 'Those letters occur, but the supplied marks disagree with every example.',
+    context: 'No compatible sentence contains that exact word. Clear the context field to see the other readings.',
+    'unique-in-pack': 'Only one example fits. Expand its byte range to locate the exact word in the original Knolo chunk.',
+    'same-spelling': 'The two words have identical marks. Add الزمن for time or اللؤلؤ for pearls to choose a matching passage.',
+    'several-readings': 'More than one reading fits the letters and marks you supplied. Choose a marked form or add a word from the sentence.'
+  }
+  get('guide').textContent = guide[choice.reason]
+  status.textContent = choice.status === 'cite' ? 'One matching passage' :
+    choice.status === 'absent' ? 'No matching passage' : choice.matches.length + ' readings · ask for context'
+  if (choice.status === 'cite') status.style.setProperty('--signal', '#00735f')
+  results.replaceChildren(...choice.matches.map(displayCard))
+}
+get('reset').onclick = () => preset('علم')
+for (const b of document.querySelectorAll('[data-word]')) b.onclick = () => preset(b.dataset.word, b.dataset.near)
+word.oninput = () => { one.checked = false; render() }
+near.oninput = render
+one.onchange = render
+render()
+</script>
+</html>

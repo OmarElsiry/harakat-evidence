@@ -1,0 +1,122 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_222606d965df453782625cad",
+    "createdAt": "2026-12-27T23:24:52.078Z",
+    "imageId": "readings",
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+    "query": "\"مفتاح معلم\"",
+    "match": "all",
+    "hitCount": 3,
+    "durationMs": 10,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 128,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "مفتاح معلم",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-cfb7889fb887a9d3913b325a90164f3fddd6e8a8791380f1933b7e6dda647140",
+      "hits": [
+        {
+          "objectId": "sha256-19866ac97fd553ab8704e11a1fa0a5bf3b70beea400e5f5ce7d1539d4ed08969",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-eee8c6218d153639f957bdf73bace52a4ebe955cdcdeaccc2057825ecd1bb373",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-fc2917690ea458fbf15e448567a0498ea89c4377828ea72113d14503905fa274",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-a6881cc1ae9ebbf43442f3f54a90b9c21c7dba3cf68b75385d9d5ae9cd608499"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-cfb7889fb887a9d3913b325a90164f3fddd6e8a8791380f1933b7e6dda647140",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-19866ac97fd553ab8704e11a1fa0a5bf3b70beea400e5f5ce7d1539d4ed08969",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-eee8c6218d153639f957bdf73bace52a4ebe955cdcdeaccc2057825ecd1bb373",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-fc2917690ea458fbf15e448567a0498ea89c4377828ea72113d14503905fa274",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-ec8daf4674274c62a04bcc2b11bd14cfc4d567fe08bb6824d37b9d699b983cc1"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-19866ac97fd553ab8704e11a1fa0a5bf3b70beea400e5f5ce7d1539d4ed08969",
+        "start": 0,
+        "end": 195
+      },
+      {
+        "objectId": "sha256-eee8c6218d153639f957bdf73bace52a4ebe955cdcdeaccc2057825ecd1bb373",
+        "start": 0,
+        "end": 218
+      },
+      {
+        "objectId": "sha256-fc2917690ea458fbf15e448567a0498ea89c4377828ea72113d14503905fa274",
+        "start": 0,
+        "end": 214
+      }
+    ]
+  }
+}

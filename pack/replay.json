@@ -1,0 +1,648 @@
+{
+  "ilm": {
+    "key": "علم",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "flag",
+        "gloss": "flag",
+        "key": "علم",
+        "label": "شعار المدرسة",
+        "before": "هذا ",
+        "word": "عَلَم",
+        "after": " المدرسة فوق البوابة.",
+        "translation": "The school's flag is above the gate.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 1-5",
+          "objectId": "sha256-3316beaf2a9dac66860999cdce271eedd32400adc64dd9bcde37db2b309c2148",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 114,
+          "end": 124
+        }
+      },
+      {
+        "id": "knowledge",
+        "gloss": "knowledge",
+        "key": "علم",
+        "label": "رف المكتبة",
+        "before": "في هذا الكتاب ",
+        "word": "عِلْم",
+        "after": " نافع.",
+        "translation": "This book contains useful knowledge.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 6-10",
+          "objectId": "sha256-71cade49bfcb62e15f4d0956dfb7878608c5ff5d8e8aaabe78d5a75ab317c275",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 139,
+          "end": 149
+        }
+      },
+      {
+        "id": "learned",
+        "gloss": "found out",
+        "key": "علم",
+        "label": "نشرة المساء",
+        "before": "",
+        "word": "عَلِمَ",
+        "after": " المراسل بالنتيجة قبل النشرة.",
+        "translation": "The reporter learned the result before the broadcast.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 11-15",
+          "objectId": "sha256-ebd8c3941d0d54ce3262526f53a21bc66da396a80bb79e96d9c09cc5644865ba",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 115,
+          "end": 127
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_35cd43e6e7fe4d959610c6c3",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-def665ef6c33d79be39f34ff151ac2532d3f31e7890217648794be1eec7281ef",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "ktb": {
+    "key": "كتب",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "wrote",
+        "gloss": "he wrote",
+        "key": "كتب",
+        "label": "دفتر المحطة",
+        "before": "",
+        "word": "كَتَبَ",
+        "after": " المسافر رسالة قصيرة.",
+        "translation": "The traveler wrote a short letter.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 16-20",
+          "objectId": "sha256-2419c92f404e9562879767b3b5e55b28a29141946de52894c66f8c538bb14d10",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 112,
+          "end": 124
+        }
+      },
+      {
+        "id": "books",
+        "gloss": "books",
+        "key": "كتب",
+        "label": "خزانة الفصل",
+        "before": "على الرف ",
+        "word": "كُتُب",
+        "after": " للأطفال.",
+        "translation": "There are children's books on the shelf.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 26-30",
+          "objectId": "sha256-b41b7fc25554d64bcfadce79fffe1b89aabc011be0b808966407389029d35dd9",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 125,
+          "end": 135
+        }
+      },
+      {
+        "id": "written",
+        "gloss": "was written",
+        "key": "كتب",
+        "label": "بطاقة العرض",
+        "before": "",
+        "word": "كُتِبَ",
+        "after": " العنوان بالحبر الأزرق.",
+        "translation": "The title was written in blue ink.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 21-25",
+          "objectId": "sha256-fc401fed400177225618ef0792feff17bdad5522dec9da6803b71f07b28bb3d2",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 117,
+          "end": 129
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_1cd1e76290c449e48f52dfaa",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-3613cd3a786804be4924f610a79e5cb4f6763c501cd9f35963783264fab8dfb4",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "aqd": {
+    "key": "عقد",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "decade",
+        "gloss": "decade",
+        "key": "عقد",
+        "label": "سجل المدينة",
+        "before": "مرّ ",
+        "word": "عِقْد",
+        "after": " من الزمن على افتتاح الجسر.",
+        "translation": "A decade has passed since the bridge opened.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 36-40",
+          "objectId": "sha256-56613b39e6257c1fa0d07b11cc6084163a176125b01b68e339f486ffe37c1104",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 118,
+          "end": 128
+        }
+      },
+      {
+        "id": "contract",
+        "gloss": "contract",
+        "key": "عقد",
+        "label": "إعلان السكن",
+        "before": "هذا ",
+        "word": "عَقْد",
+        "after": " الإيجار الأصلي.",
+        "translation": "This is the original lease contract.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 31-35",
+          "objectId": "sha256-6d27aded10b692a4d0ef94686a26fe84b57817733f8b4dd58b8c1949badcea5a",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 122,
+          "end": 132
+        }
+      },
+      {
+        "id": "knots",
+        "gloss": "knots",
+        "key": "عقد",
+        "label": "دليل الإبحار",
+        "before": "في الحبل ثلاث ",
+        "word": "عُقَد",
+        "after": " متباعدة.",
+        "translation": "The rope has three widely spaced knots.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 46-50",
+          "objectId": "sha256-9dc441bace241c0f4937e921b3689337fbda81c4dbd14138bf6398a26c869189",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 136,
+          "end": 146
+        }
+      },
+      {
+        "id": "necklace",
+        "gloss": "necklace",
+        "key": "عقد",
+        "label": "صورة المعرض",
+        "before": "هذا ",
+        "word": "عِقْد",
+        "after": " من اللؤلؤ الطبيعي.",
+        "translation": "This is a necklace of natural pearls.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 41-45",
+          "objectId": "sha256-d33ca16f74c1702e026067f06649a15784d28348fd9f6e4044a6adbe62de2a8e",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 122,
+          "end": 132
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_603c18b2315b4ecfa39d3b47",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-d6a5ac2d5c9050406c8a614da4dbe62acaf25330faf9a74002dc69f7b74b20c1",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "mualim": {
+    "key": "معلم",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "marked",
+        "gloss": "marked",
+        "key": "معلم",
+        "label": "خريطة الحي",
+        "before": "الطريق ",
+        "word": "مُعَلَّم",
+        "after": " بخط أحمر.",
+        "translation": "The road is marked with a red line.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 56-60",
+          "objectId": "sha256-19866ac97fd553ab8704e11a1fa0a5bf3b70beea400e5f5ce7d1539d4ed08969",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 124,
+          "end": 140
+        }
+      },
+      {
+        "id": "teacher",
+        "gloss": "teacher",
+        "key": "معلم",
+        "label": "جدول المكتبة",
+        "before": "حضر ",
+        "word": "مُعَلِّم",
+        "after": " الصف لقراءة القصة.",
+        "translation": "The class teacher came to read the story.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 51-55",
+          "objectId": "sha256-eee8c6218d153639f957bdf73bace52a4ebe955cdcdeaccc2057825ecd1bb373",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 124,
+          "end": 140
+        }
+      },
+      {
+        "id": "landmark",
+        "gloss": "landmark",
+        "key": "معلم",
+        "label": "دليل الزائر",
+        "before": "البرج ",
+        "word": "مَعْلَم",
+        "after": " بارز في المدينة.",
+        "translation": "The tower is a prominent city landmark.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 61-65",
+          "objectId": "sha256-fc2917690ea458fbf15e448567a0498ea89c4377828ea72113d14503905fa274",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 128,
+          "end": 142
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_222606d965df453782625cad",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-6c93a0821791512629d9b72a0b4b3a95502e197abaf34bde51a5ef20465a8164",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "asked": {
+    "key": "سأل",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "asked",
+        "gloss": "he asked",
+        "key": "سأل",
+        "label": "نقطة الوصول",
+        "before": "",
+        "word": "سَأَلَ",
+        "after": " الزائر عن موعد القطار.",
+        "translation": "The visitor asked about the train time.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 66-70",
+          "objectId": "sha256-598da1f5ab63a24ec776836140698553d87fdf1927e3edb476380caa4d901652",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 112,
+          "end": 124
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_30850b667a8f412b98ab78bf",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-cf61683b5ab866704ee5385c8e3d93d5733d76dd5894a7c9fdf805562261ae7d",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "flowed": {
+    "key": "سال",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "flowed",
+        "gloss": "flowed",
+        "key": "سال",
+        "label": "مذكرة الطقس",
+        "before": "",
+        "word": "سَالَ",
+        "after": " الماء في الوادي بعد المطر.",
+        "translation": "Water flowed through the valley after the rain.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 71-75",
+          "objectId": "sha256-72a50c1dac05bf573348982f4ade6cb9fe6541e0778a8eaa5c4ecd8105659528",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 111,
+          "end": 121
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_da8b487e3acb45d8b7dda5db",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-7cf64d8602f255632c48a22124f8193eff2773e87b0110dfc7d5c86d91c89cec",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "returned": {
+    "key": "آب",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "returned",
+        "gloss": "returned",
+        "key": "آب",
+        "label": "سجل الرحلات",
+        "before": "",
+        "word": "آبَ",
+        "after": " المسافر إلى بيته مساءً.",
+        "translation": "The traveler returned home in the evening.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 76-80",
+          "objectId": "sha256-df5e4161cc5e5b829959e5155fd316300a50895be59d65f4ac9bed518bcc8629",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 113,
+          "end": 119
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_ac2275700f02492ea3180a03",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-1b0244a36c085da7bd13881199535cd676ea1c7dfd9e05ee84dbf730e18fd22d",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "father": {
+    "key": "أب",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "father",
+        "gloss": "father",
+        "key": "أب",
+        "label": "بطاقة الأسرة",
+        "before": "هو ",
+        "word": "أَب",
+        "after": " لطفلين.",
+        "translation": "He is a father of two.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 81-85",
+          "objectId": "sha256-1da6d18fbd3edd5b623be0e6b5b0ba9f84b5014a25b54164e109cdbd1a45f035",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 116,
+          "end": 122
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_64f366afe9c541e0977eaaf8",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-0defc2a7ad8af6165c924401db80be554e50c144a121d5972ef0dd01b58ed8ba",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "coast": {
+    "key": "ساحل",
+    "limit": 128,
+    "cards": [
+      {
+        "id": "coast",
+        "gloss": "coast",
+        "key": "ساحل",
+        "label": "🌊 نشرة الميناء",
+        "before": "هذا ",
+        "word": "سَـاحِل",
+        "after": " رملي طويل.",
+        "translation": "This is a long sandy coast.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 86-90",
+          "objectId": "sha256-84d70257bb8de6646a4fe5d17a7be007327db993689e7419051dfba0bcc95819",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 125,
+          "end": 139
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_3d10a46589fb4cc5b091a753",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-464e37080420b36b46c4a58919a34da43f80e64a2721483533d799b9a5229e7f",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "missing": {
+    "key": "غياب",
+    "limit": 128,
+    "cards": [],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_160da4e0a32b41a486ffd515",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-e7f1c120aff5ddae6ffc4c594d7dd40e184142a9c9a6f197a7fbaed2496b244f",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  },
+  "first-only": {
+    "key": "علم",
+    "limit": 1,
+    "cards": [
+      {
+        "id": "flag",
+        "gloss": "flag",
+        "key": "علم",
+        "label": "شعار المدرسة",
+        "before": "هذا ",
+        "word": "عَلَم",
+        "after": " المدرسة فوق البوابة.",
+        "translation": "The school's flag is above the gate.",
+        "evidence": {
+          "source": "source/readings.md",
+          "locator": "lines 1-5",
+          "objectId": "sha256-3316beaf2a9dac66860999cdce271eedd32400adc64dd9bcde37db2b309c2148",
+          "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+          "imageId": "readings",
+          "start": 114,
+          "end": 124
+        }
+      }
+    ],
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_d4613797a4a74371be87620d",
+      "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-f7766cbf15952f0e05f512d1f105fc5bc69fb0238daaa568a68e5d35b3c89cc0",
+      "pack": {
+        "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+        "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+      }
+    }
+  }
+}

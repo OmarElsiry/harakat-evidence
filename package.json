@@ -1,0 +1,26 @@
+{
+  "name": "harakat-evidence",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Arabic evidence for agents. Recover a quote after a lossy search and stop when sources disagree.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/proof.mjs build",
+    "verify": "node scripts/proof.mjs verify && node scripts/browser.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node bin/harakat.mjs",
+    "browser": "node scripts/browser.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/exchange": "0.1.1",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

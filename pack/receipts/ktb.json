@@ -1,0 +1,122 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_1cd1e76290c449e48f52dfaa",
+    "createdAt": "2026-12-27T23:24:50.719Z",
+    "imageId": "readings",
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+    "query": "\"مفتاح كتب\"",
+    "match": "all",
+    "hitCount": 3,
+    "durationMs": 11,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 128,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "مفتاح كتب",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-103b948960817fb4d6b8c19003364460e3ac8e9af7ca57e86c097ef6dbc6a23a",
+      "hits": [
+        {
+          "objectId": "sha256-2419c92f404e9562879767b3b5e55b28a29141946de52894c66f8c538bb14d10",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-b41b7fc25554d64bcfadce79fffe1b89aabc011be0b808966407389029d35dd9",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-fc401fed400177225618ef0792feff17bdad5522dec9da6803b71f07b28bb3d2",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-21b92f7743b038e443e4c16eea84e7db7f7981b15395a525333cd20e3a8d8f95"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-103b948960817fb4d6b8c19003364460e3ac8e9af7ca57e86c097ef6dbc6a23a",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-2419c92f404e9562879767b3b5e55b28a29141946de52894c66f8c538bb14d10",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-b41b7fc25554d64bcfadce79fffe1b89aabc011be0b808966407389029d35dd9",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-fc401fed400177225618ef0792feff17bdad5522dec9da6803b71f07b28bb3d2",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-e5b43fd6bbd535b709c9533fcc9cc02ded98c6c31e959ac24d623bef90962981"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-2419c92f404e9562879767b3b5e55b28a29141946de52894c66f8c538bb14d10",
+        "start": 0,
+        "end": 199
+      },
+      {
+        "objectId": "sha256-b41b7fc25554d64bcfadce79fffe1b89aabc011be0b808966407389029d35dd9",
+        "start": 0,
+        "end": 194
+      },
+      {
+        "objectId": "sha256-fc401fed400177225618ef0792feff17bdad5522dec9da6803b71f07b28bb3d2",
+        "start": 0,
+        "end": 208
+      }
+    ]
+  }
+}

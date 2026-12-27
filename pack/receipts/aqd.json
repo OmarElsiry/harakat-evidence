@@ -1,0 +1,135 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_603c18b2315b4ecfa39d3b47",
+    "createdAt": "2026-12-27T23:24:51.444Z",
+    "imageId": "readings",
+    "byteSha256": "3952a54b35b4a913f9d3f039f02df2557040664001edd8a84415d7ec4f64d757",
+    "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+    "query": "\"مفتاح عقد\"",
+    "match": "all",
+    "hitCount": 4,
+    "durationMs": 11,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 128,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "مفتاح عقد",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-53d5ef7763c250302fecbdfe42a42129ee4442974fe6ac36f47e901d2168ab1a",
+      "hits": [
+        {
+          "objectId": "sha256-56613b39e6257c1fa0d07b11cc6084163a176125b01b68e339f486ffe37c1104",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-6d27aded10b692a4d0ef94686a26fe84b57817733f8b4dd58b8c1949badcea5a",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-9dc441bace241c0f4937e921b3689337fbda81c4dbd14138bf6398a26c869189",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d33ca16f74c1702e026067f06649a15784d28348fd9f6e4044a6adbe62de2a8e",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-9f4c5aca191db9f503a9e64d0a0e0c799b62ba107e3244b43d8033fb872a0bd5"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-53805dbd21ea52005bcb92439a3df111809632580d72bffd1b464809e3b8a5e2",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-53d5ef7763c250302fecbdfe42a42129ee4442974fe6ac36f47e901d2168ab1a",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-56613b39e6257c1fa0d07b11cc6084163a176125b01b68e339f486ffe37c1104",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-6d27aded10b692a4d0ef94686a26fe84b57817733f8b4dd58b8c1949badcea5a",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-9dc441bace241c0f4937e921b3689337fbda81c4dbd14138bf6398a26c869189",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d33ca16f74c1702e026067f06649a15784d28348fd9f6e4044a6adbe62de2a8e",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-e91fb5636a97af22ba4370c36fda4fbf5d23c1a20a958145cbe117ba66c0cb76"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-56613b39e6257c1fa0d07b11cc6084163a176125b01b68e339f486ffe37c1104",
+        "start": 0,
+        "end": 223
+      },
+      {
+        "objectId": "sha256-6d27aded10b692a4d0ef94686a26fe84b57817733f8b4dd58b8c1949badcea5a",
+        "start": 0,
+        "end": 200
+      },
+      {
+        "objectId": "sha256-9dc441bace241c0f4937e921b3689337fbda81c4dbd14138bf6398a26c869189",
+        "start": 0,
+        "end": 204
+      },
+      {
+        "objectId": "sha256-d33ca16f74c1702e026067f06649a15784d28348fd9f6e4044a6adbe62de2a8e",
+        "start": 0,
+        "end": 206
+      }
+    ]
+  }
+}
