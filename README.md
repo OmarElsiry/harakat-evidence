@@ -32,6 +32,23 @@ The CLI emits JSON. It only writes a receipt when given a new path with `--save`
 | `عِقْد` + `اللؤلؤ` | `cite` | Only the necklace passage mentions pearls |
 | `ساحل` | `cite` | The returned span preserves the original `سَـاحِل` |
 
+## Review a passage without uploading it
+
+An editor can flag ambiguous words before translating a paragraph. Try this example with Node.js 22+ after installing the packages.
+
+```sh
+printf '%s\n' 'علم، عِلْم. 🌊 عِقْد ثم علم! عِلْمٌ' | node bin/review.mjs
+```
+
+One occurrence has a unique match, three need clarification, and one has incompatible marks. The two instances of `علم` share the same verified search as `عِلْم`. The review runs just two searches for the five occurrences. It skips `ثم` because the pack has no entry for it.
+
+For use in another local Node application, import [reviewPassage](lib/review.mjs) and await `reviewPassage(text)`. Each item has two places to look.
+
+* `inputSpan` points into the original UTF-8 input. Read it with `Buffer.from(text).subarray(start, end).toString()`. The offsets include a leading BOM if present.
+* Follow `key` into `searches`, then use `ids` to select the matching cards. Each card's `evidence` points into its own Knolo chunk. The search links to the checked-in receipt and its verified citation. Both kinds of span exclude the end byte.
+
+The input limit is 64 KiB. The host keeps punctuation boundaries, skips mixed identifiers and counts unsupported tokens separately from words outside the pack. It never guesses from nearby words. Only public lookup keys go to the local MCP process. The report contains matched input words and their positions, so review it before sharing. A receipt verifies the search, while the host computes the input spans and reading decisions.
+
 ## What the receipt proves
 
 1. The [source](source/readings.md) contains 18 original bilingual examples. Each has a searchable label. A marked input such as `عِلْم` produces the quoted phrase `"مفتاح علم"`. NFC keeps hamza and madda distinct. Only U+064B–U+0652 and internal tatweel are dropped for lookup.
